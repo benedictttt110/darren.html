@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Benedictus Darren Wijaya – Portfolio</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        background: radial-gradient(circle at top, #00102a, #000000 70%);
+        color:white;
+        font-family:'Poppins', sans-serif;
+        overflow-x:hidden;
+    }
+
+    canvas#stars{
+        position:fixed;
+        top:0;
+        left:0;
+        width:100vw;
+        height:100vh;
+        z-index:-1;
+    }
+
+    .container{
+        max-width:1000px;
+        margin:100px auto;
+        text-align:center;
+        animation:fadeIn 1.2s ease-out;
+        padding:20px;
+    }
+
+    @keyframes fadeIn{
+        from{opacity:0; transform:translateY(20px);}
+        to{opacity:1; transform:translateY(0);}
+    }
+
+    h1{
+        font-family:'Orbitron', sans-serif;
+        letter-spacing:2px;
+        font-size:40px;
+        text-shadow:0 0 18px #33ffd7;
+        margin-bottom:20px;
+    }
+
+    .subtitle{
+        opacity:0.8;
+        font-size:15px;
+        margin-bottom:10px;
+    }
+
+    .card{
+        margin-top:40px;
+        padding:30px;
+        border-radius:18px;
+        background:rgba(255,255,255,0.08);
+        backdrop-filter:blur(10px);
+        box-shadow:0 0 15px rgba(0,255,255,0.25);
+        animation:float 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes float{
+        from{transform:translateY(0);}
+        to{transform:translateY(-12px);}
+    }
+
+    .label{
+        font-family:'Orbitron';
+        font-size:17px;
+        margin-top:20px;
+        color:#00ffe7;
+        text-transform:uppercase;
+    }
+
+    .info{
+        font-size:16px;
+        margin-bottom:8px;
+    }
+
+    .hobby-box{
+        margin-top:18px;
+        padding:18px;
+        background:rgba(255,255,255,0.03);
+        border-radius:10px;
+        border-left:3px solid #00ffe7;
+        text-align:left;
+    }
+
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<div class="container">
+
+    <h1>Benedictus Darren Wijaya</h1>
+    <div class="subtitle">Personal Portfolio</div>
+
+    <div class="card">
+        <div class="label">Grade</div>
+        <div class="info">12 SMA</div>
+
+        <div class="label">School</div>
+        <div class="info">Santa Theresia Jakarta</div>
+
+        <div class="label">Email</div>
+        <div class="info">
+            <a href="mailto:benedictusdarren8@gmail.com" style="color:#00ffe7;">
+                benedictusdarren8@gmail.com
+            </a>
+        </div>
+
+        <div class="label">Hobbies</div>
+
+        <div class="hobby-box">
+            <b>Playing Gadget</b><br>
+            I enjoy using different gadgets because it lets me explore new apps, features,
+            and technology. It helps me learn how devices around us keep improving and how
+            digital tools can make daily life easier.
+        </div>
+
+        <div class="hobby-box">
+            <b>Cooking</b><br>
+            Cooking is a hobby that teaches me creativity and patience. I enjoy trying new
+            recipes and experimenting with ingredients to create meals with better flavor.
+        </div>
+
+        <div class="hobby-box">
+            <b>Badminton</b><br>
+            Badminton keeps me active and improves my focus and reaction time. It also teaches
+            discipline and teamwork while staying fun and competitive.
+        </div>
+
+        <div class="hobby-box">
+            <b>Billiards</b><br>
+            Billiards looks simple, but every shot requires calm thinking and planning. It helps
+            me develop accuracy, focus, and patience.
+        </div>
+
+        <div class="hobby-box">
+            <b>Programming</b><br>
+            I like programming because it challenges me to think logically and solve problems.
+            It allows me to turn ideas into something real and useful.
+        </div>
+
+    </div>
+</div>
+
+<script>
+/* --- STARFIELD CANVAS --- */
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+function resize(){
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener("resize", resize);
+
+const stars = [];
+for(let i=0; i<280; i++){
+    stars.push({
+        x:Math.random()*canvas.width,
+        y:Math.random()*canvas.height,
+        s:Math.random()*2,
+        v:Math.random()*0.6+0.2
+    });
+}
+
+function drawStars(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="white";
+
+    for(let star of stars){
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.s, 0, Math.PI*2);
+        ctx.fill();
+        star.y += star.v;
+
+        if(star.y > canvas.height){
+            star.y = 0;
+            star.x = Math.random()*canvas.width;
+        }
+    }
+
+    requestAnimationFrame(drawStars);
+}
+drawStars();
+</script>
+
+</body>
+</html>
